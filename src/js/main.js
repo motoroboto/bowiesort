@@ -299,11 +299,10 @@ function start() {
     }, optStr);
   optTaken.forEach((val) => {
     if (Array.isArray(val)) {
-      // suboptStr += "|";
-      suboptStr += val.reduce((str, val) => {
+      suboptStr += `|${val.reduce((str, val) => {
         str += val ? "1" : "0";
         return str;
-      }, "");
+      }, "")}`;
     }
   });
   console.log("optTaken", JSON.stringify(optTaken));
@@ -451,7 +450,7 @@ function display() {
   const charNameDisp = (name) => {
     const charName = reduceTextWidth(name, "Arial 12.8px", 220);
     const charTooltip = name !== charName ? name : "";
-    return `<p title="${charTooltip}">${charName}</p>`;
+    return `${charName}`;
   };
 
   progressBar(`Battle No. ${battleNo}`, percent);
@@ -940,8 +939,8 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
     timeTaken = Number(decoded.splice(0, 1)[0]);
     choices = decoded.splice(0, 1)[0];
 
-    const optDecoded = decoded.splice(0, 1)[0];
-    const suboptDecoded = decoded.slice(0);
+    let optDecoded = decoded.splice(0, 1)[0];
+    let suboptDecoded = decoded.slice(0);
 
     /**
      * Get latest data set version from before the timestamp.
@@ -968,6 +967,25 @@ function decodeQuery(queryString = window.location.search.slice(1)) {
 
     options = dataSet[currentVersion].options;
     songData = dataSet[currentVersion].songData;
+
+    if (suboptDecoded.length === 0 && optDecoded.length > options.length) {
+      const legacySuboptDecoded = optDecoded.slice(options.length);
+      optDecoded = optDecoded.slice(0, options.length);
+      suboptDecoded = [];
+
+      let legacySuboptIndex = 0;
+      options.forEach((opt, index) => {
+        if ("sub" in opt && optDecoded[index] === "1") {
+          suboptDecoded.push(
+            legacySuboptDecoded.slice(
+              legacySuboptIndex,
+              legacySuboptIndex + opt.sub.length,
+            ),
+          );
+          legacySuboptIndex += opt.sub.length;
+        }
+      });
+    }
 
     /** Populate option list and decode options selected. */
     populateOptions();

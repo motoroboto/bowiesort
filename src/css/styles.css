@@ -3,6 +3,20 @@ body {
   font-size: 16px;
 }
 
+.header {
+  width: 100%;
+  align-items: center;
+  text-align: center;
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.header > hr {
+  grid-column: span 3;
+  text-align: center;
+  width: 100%;
+}
+
 .container {
   display: flex;
   flex-flow: column nowrap;
@@ -128,16 +142,21 @@ body {
   cursor: pointer;
 }
 
-.sorter > .text {
+.sort > .text {
+  /* height: 10%; */
   display: none;
-}
-
-.sorter > .text > p {
   width: calc(100%-10px);
   text-align: center;
-  font-size: 1em;
-  line-height: 1.5em;
+  font-size: calc(5px + (20 - 10) * ((100vw - 180px) / (300 - 180)));
+  /* font-size: 2em; */
 }
+
+/* .sorter > .text > p {
+  width: calc(100%-10px);
+  text-align: center;
+  font-size: calc(14px + (26 - 14) * ((100vw - 300px) / (1600 - 300)));
+  /* line-height: 1.5em; */
+/* } */
 
 .sorter > .left {
   grid-column: 1 / 2;
